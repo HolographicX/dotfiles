@@ -49,7 +49,11 @@ in {
       opencode.enable = true;
 
       steam.enable = true;
+      shotwell.enable = true;
+      rapidraw.enable = true;
 
+      rnote.enable = true;
+      
       orca-slicer.enable = true;
       super-slicer.enable = true;
 

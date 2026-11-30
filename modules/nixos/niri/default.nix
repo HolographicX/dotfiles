@@ -10,6 +10,24 @@ with lib.custom; let
   settings = import ./_settings.nix {};
   binds = import ./_binds.nix {inherit pkgs;};
   rules = import ./_rules.nix;
+  niri-tablet-repo = pkgs.fetchFromGitHub {
+    owner = "GGEZUS";
+    repo = "niri-tablet";
+    rev = "v26.04.20";
+    hash = "";
+  };
+
+  niri-tablet = pkgs.niri.overrideAttrs (previousAttrs: {
+      postPatch = (previousAttrs.postPatch or "") + ''
+        echo "Applying GGEZUS niri-tablet patches..."
+        # Shell globbing automatically applies 0001, 0002, etc. in numerical order
+        for patch_file in ${niri-tablet-repo}/pkg/*.patch; do
+          echo "Applying $patch_file"
+          patch -Np1 < "$patch_file"
+        done
+      '';
+    });
+
 in
 {
   options.desktop.niri = with types; {
@@ -18,7 +36,7 @@ in
   config = mkIf cfg.enable {
     programs.niri = {
       enable = true;
-      package = pkgs.niri-stable;
+      package = niri-tablet;
     };
 
     home.programs.niri.settings = settings // {inherit binds;} // rules;
