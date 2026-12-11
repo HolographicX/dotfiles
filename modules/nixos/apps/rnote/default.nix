@@ -18,6 +18,5 @@ in {
     environment.systemPackages = with pkgs; [
       rnote
     ];
-
   };
 }

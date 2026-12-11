@@ -36,6 +36,18 @@ in {
       Host *
         IdentityFile ~/.ssh/id_ed25519
         AddKeysToAgent yes
+
+      Host purdue-jump
+          HostName data.cs.purdue.edu
+          User sseksar
+
+      Host xinu02
+          HostName xinu02.cs.purdue.edu
+          User sseksar
+          ProxyJump purdue-jump
+          ControlMaster auto
+          ControlPath ~/.ssh/cm-%r@%h:%p
+          ControlPersist 10m
     '';
 
   };

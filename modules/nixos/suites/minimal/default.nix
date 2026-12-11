@@ -63,6 +63,9 @@ in {
       vesktop.enable = true;
       
       tailscale.enable = true;
+      blender.enable = true;
+
+      anki.enable = true;
     };
 
   };
