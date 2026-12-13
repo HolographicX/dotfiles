@@ -17,7 +17,7 @@ with lib.custom; let
     hash = "sha256-9/lU9xTk739oZkehUBVOlS3NH4eAyxow3og1LWpGkOU=";
   };
 
-  niri-tablet = pkgs.niri.overrideAttrs (previousAttrs: {
+  niri-tablet = pkgs.niri-unstable.overrideAttrs (previousAttrs: {
       postPatch = (previousAttrs.postPatch or "") + ''
         echo "Applying GGEZUS niri-tablet patches..."
         # Shell globbing automatically applies 0001, 0002, etc. in numerical order
@@ -39,7 +39,10 @@ in
       package = niri-tablet;
     };
 
-    home.programs.niri.settings = settings // {inherit binds;} // rules;
+    home.extraOptions.wayland.windowManager.niri = {
+      enable = true;
+      settings = settings // {inherit binds;} // rules;
+    };
 
     services.displayManager.noctalia-greeter = {
       enable = true;
@@ -54,7 +57,7 @@ in
     
     home.programs.noctalia = {
       enable = true;
-      settings = {
+      settings = lib.mkForce {
         theme = {
           mode = "dark";
           source = "builtin";
@@ -68,8 +71,7 @@ in
 
     environment.systemPackages = with pkgs; [
       wl-clipboard
+      xwayland-satellite-unstable
     ];
-
-    systemd.user.services.niri-flake-polkit.enable = false;
   };
 }

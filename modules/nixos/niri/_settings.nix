@@ -37,12 +37,10 @@ in {
       middle-emulation = true;
       accel-profile = "adaptive";
     };
-    focus-follows-mouse = {
-      enable = true;
-      max-scroll-amount = "90%";
-    };
-    warp-mouse-to-focus.enable = true;
-    workspace-auto-back-and-forth = true;
+    focus-follows-mouse._props.max-scroll-amount = "90%";
+    # These are flag nodes in Niri's KDL config, represented as empty nodes.
+    warp-mouse-to-focus = [];
+    workspace-auto-back-and-forth = [];
   };
 
   screenshot-path = "~/Pictures/Screenshots/Screenshot-from-%Y-%m-%d-%H-%M-%S.png";
@@ -69,11 +67,11 @@ in {
   };
 
   overview = {
-    workspace-shadow.enable = false;
+    workspace-shadow.off = [];
     backdrop-color = "transparent";
   };
 
-  gestures.hot-corners.enable = true;
+  gestures.hot-corners = [];
 
   cursor = {
     size = 18;
@@ -82,13 +80,12 @@ in {
 
   layout = {
     background-color = "transparent";
-    focus-ring.enable = false;
+    focus-ring.off = [];
     border = {
-      enable = true;
       width = 2;
     };
-    shadow.enable = false;
-    preset-column-widths = [
+    shadow.off = [];
+    preset-column-widths._children = [
       {proportion = 0.25;}
       {proportion = 0.5;}
       {proportion = 0.75;}

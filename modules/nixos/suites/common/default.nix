@@ -38,7 +38,7 @@ in {
     };
 
     desktop = {
-      hyprland.enable = true;
+      niri.enable = true;
     };
 
     apps = {

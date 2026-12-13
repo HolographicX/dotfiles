@@ -1,5 +1,5 @@
 {
-  window-rules = [
+  window-rule = [
     {
       geometry-corner-radius = {
         top-left = 20.0;
@@ -11,11 +11,11 @@
       draw-border-with-background = false;
     }
     {
-      matches = [{is-floating = true;}];
-      shadow.enable = true;
+      match = map (attrs: {_props = attrs;}) [{is-floating = true;}];
+      shadow.on = [];
     }
     {
-      matches = [{is-window-cast-target = true;}];
+      match = map (attrs: {_props = attrs;}) [{is-window-cast-target = true;}];
       focus-ring = {
         active = {color = "#f38ba8";};
         inactive = {color = "#7d0d2d";};
@@ -28,15 +28,15 @@
       };
     }
     {
-      matches = [{app-id = "org.telegram.desktop";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "org.telegram.desktop";}];
       block-out-from = "screencast";
     }
     {
-      matches = [{app-id = "app.drey.PaperPlane";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "app.drey.PaperPlane";}];
       block-out-from = "screencast";
     }
     {
-      matches = [
+      match = map (attrs: {_props = attrs;}) [
         {app-id = "zen";}
         {app-id = "helium";}
         {app-id = "firefox";}
@@ -46,7 +46,7 @@
       scroll-factor = 0.9;
     }
     {
-      matches = [
+      match = map (attrs: {_props = attrs;}) [
         {app-id = "zen";}
         {app-id = "helium";}
         {app-id = "firefox";}
@@ -56,7 +56,7 @@
       open-maximized = true;
     }
     {
-      matches = [{title = "^Picture-in-Picture$";}];
+      match = map (attrs: {_props = attrs;}) [{title = "^Picture-in-Picture$";}];
       open-floating = true;
       default-floating-position = {
         x = 32;
@@ -67,7 +67,7 @@
       default-window-height.fixed = 270;
     }
     {
-      matches = [{title = "Discord Popout";}];
+      match = map (attrs: {_props = attrs;}) [{title = "Discord Popout";}];
       open-floating = true;
       default-floating-position = {
         x = 32;
@@ -76,87 +76,87 @@
       };
     }
     {
-      matches = [{app-id = "pavucontrol";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "pavucontrol";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "pavucontrol-qt";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "pavucontrol-qt";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "com.saivert.pwvucontrol";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "com.saivert.pwvucontrol";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "io.github.fsobolev.Cavalier";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "io.github.fsobolev.Cavalier";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "dialog";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "dialog";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "popup";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "popup";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "task_dialog";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "task_dialog";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "gcr-prompter";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "gcr-prompter";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "file-roller";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "file-roller";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "org.gnome.FileRoller";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "org.gnome.FileRoller";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "nm-connection-editor";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "nm-connection-editor";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "blueman-manager";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "blueman-manager";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "xdg-desktop-portal-gtk";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "xdg-desktop-portal-gtk";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "org.kde.polkit-kde-authentication-agent-1";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "org.kde.polkit-kde-authentication-agent-1";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "swayimg";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "swayimg";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "pinentry";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "pinentry";}];
       open-floating = true;
     }
     {
-      matches = [{title = "Progress";}];
+      match = map (attrs: {_props = attrs;}) [{title = "Progress";}];
       open-floating = true;
     }
     {
-      matches = [{title = "File Operations";}];
+      match = map (attrs: {_props = attrs;}) [{title = "File Operations";}];
       open-floating = true;
     }
     {
-      matches = [{title = "Confirm";}];
+      match = map (attrs: {_props = attrs;}) [{title = "Confirm";}];
       open-floating = true;
     }
     {
-      matches = [{title = "Error";}];
+      match = map (attrs: {_props = attrs;}) [{title = "Error";}];
       open-floating = true;
     }
     {
-      matches = [{app-id = "io.github.didley.CamOverla";}];
+      match = map (attrs: {_props = attrs;}) [{app-id = "io.github.didley.CamOverla";}];
       open-floating = true;
       open-on-output = "HDMI-A-1";
       default-window-height.fixed = 370;
@@ -169,9 +169,9 @@
     }
   ];
 
-  layer-rules = [
+  layer-rule = [
     {
-      matches = [{namespace = "^noctalia-wallpaper*";}];
+      match = map (attrs: {_props = attrs;}) [{namespace = "^noctalia-wallpaper*";}];
       place-within-backdrop = true;
     }
   ];

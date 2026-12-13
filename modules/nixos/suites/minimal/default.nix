@@ -53,6 +53,7 @@ in {
       rapidraw.enable = true;
 
       rnote.enable = true;
+      whisp.enable = true;
       
       orca-slicer.enable = true;
       super-slicer.enable = true;
