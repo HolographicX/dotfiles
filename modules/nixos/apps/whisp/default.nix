@@ -8,10 +8,10 @@
 }:
 with lib;
 with lib.custom; let
-  cfg = config.apps.rapidraw;
+  cfg = config.apps.whisp;
 in {
-  options.apps.rapidraw = with types; {
-    enable = mkBoolOpt false "Enable or disable rapidraw";
+  options.apps.whisp = with types; {
+    enable = mkBoolOpt false "Enable or disable whisp";
   };
 
   config = mkIf cfg.enable {
